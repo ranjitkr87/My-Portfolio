@@ -6,13 +6,17 @@ import { WhatsAppButton } from '../components/ui/WhatsAppButton.tsx';
 
 export interface LayoutDefaultProps {
   children: React.ReactNode;
+  pathname?: string;
 }
 
-export const LayoutDefault: React.FC<LayoutDefaultProps> = ({ children }) => {
+export const LayoutDefault: React.FC<LayoutDefaultProps> = ({
+  children,
+  pathname = '/',
+}) => {
   return (
-    <div className="min-h-screen bg-[#09090B] text-[#F4EFE6] selection:bg-[#C6FF3D] selection:text-[#09090B] flex flex-col relative">
+    <div className="min-h-screen bg-[#FAF8F4] text-[#16181D] selection:bg-[#2447E5] selection:text-[#FAF8F4] flex flex-col relative">
       {/* Schema.org Structured Data */}
-      <JsonLd />
+      <JsonLd pathname={pathname} />
 
       {/* Accessible Skip Link */}
       <a href="#main-content" className="skip-link">
@@ -23,7 +27,7 @@ export const LayoutDefault: React.FC<LayoutDefaultProps> = ({ children }) => {
       <SiteHeader />
 
       {/* Main Landmark */}
-      <main id="main-content" className="w-full flex-grow">
+      <main id="main-content" tabIndex={-1} className="w-full flex-grow">
         {children}
       </main>
 

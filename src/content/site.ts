@@ -73,7 +73,7 @@ export const siteConfig: SiteConfig = {
   agency: {
     name: "Cocaimo",
     url: "https://www.cocaimo.com",
-    role: "Co-founder",
+    role: "Collaborator",
   },
   siteUrl: "https://www.ranjitkrajan.com",
   email: "ranjitkr87@gmail.com",
@@ -87,61 +87,61 @@ export const siteConfig: SiteConfig = {
     cycleNotice: "NEXT AVAILABLE CYCLE: 3 WEEKS",
   },
   hero: {
-    badge: "WEBFLOW & FRONTEND DEVELOPER · KOCHI, INDIA",
-    headingPrefix: "I turn ideas into websites that ",
-    headingHighlight: "feel alive.",
+    badge: "Webflow & Frontend Developer · Kochi, India",
+    headingPrefix: "I build websites that ",
+    headingHighlight: "feel effortless.",
     headingSuffix: "",
     subheading:
-      "4 years building for agencies and product companies. Fast, responsive sites that look sharp and turn visitors into enquiries.",
-    primaryCtaText: "View my work",
+      "Four years partnering with agencies and product teams. Clean Webflow, React, and Sanity CMS builds designed to load fast and turn visitors into conversations.",
+    primaryCtaText: "See selected work",
     primaryCtaHref: "#work",
-    secondaryCtaText: "Let's talk",
+    secondaryCtaText: "Get in touch",
     secondaryCtaHref: "#cta",
     takingProjectsText: "Taking projects from ",
   },
   about: {
-    badge: "ABOUT",
-    heading: "The developer behind the work",
+    badge: "About",
+    heading: "Working directly, from first wireframe to launch.",
     paragraph1:
-      "I'm Ranjit Rajan, a Webflow and frontend developer and co-founder of Cocaimo, a web development and digital marketing agency in Kochi. I work directly with clients on design, development and SEO.",
+      "I'm Ranjit Rajan, a Webflow and frontend developer based in Kochi. I work directly with founders, studios, and product teams to turn Figma designs into fast, maintainable websites.",
     paragraph2:
-      "My methodology rejects sluggish agency workflows and cookie-cutter templates. I write clean semantic markup, deploy scalable styles, and architect responsive structures that scale seamlessly as your business expands.",
+      "I avoid bloated plugins and rigid templates. Every project is built with clean markup, sensible CMS structure, and clear handoff documentation so your team can update content without calling a developer.",
     tools: [
       "Webflow",
       "React",
       "TypeScript",
       "Sanity CMS",
-      "HTML/CSS/JS",
+      "HTML / CSS / JS",
       "Figma",
     ],
     stats: [
       {
-        value: "04",
-        label: "YEARS AS FRONTEND DEVELOPER",
+        value: "4+ yrs",
+        label: "Frontend & Webflow craft",
         highlight: true,
       },
       {
-        value: "100%",
-        label: "AGENCY + PRODUCT COMPANIES",
+        value: "5+",
+        label: "Core client industries",
         highlight: false,
       },
       {
-        value: "IN",
-        label: "KOCHI, INDIA",
+        value: "Kochi, IN",
+        label: "Working globally",
         highlight: false,
       },
     ],
   },
   marquee: {
     items: [
-      "WEBFLOW",
-      "REACT",
-      "TYPESCRIPT",
-      "SANITY CMS",
-      "FIGMA",
-      "TAILWIND",
-      "SEO ARCHITECTURE",
-      "HIGH CRAFT FRONTEND",
+      "Webflow",
+      "React",
+      "TypeScript",
+      "Sanity CMS",
+      "Figma",
+      "Tailwind CSS",
+      "Technical SEO",
+      "CMS Architecture",
     ],
   },
   socialLinks: [
@@ -163,4 +163,54 @@ export const siteConfig: SiteConfig = {
     { label: "Contact", href: "#cta" },
   ],
   collaborators: [],
+};
+
+export const normalizePathname = (path: string): string => {
+  if (!path || path === "/") return "/";
+  return path.endsWith("/") && path.length > 1 ? path.slice(0, -1) : path;
+};
+
+export const navigateTo = (to: string): void => {
+  if (typeof window === "undefined") return;
+
+  if (/^https?:\/\//i.test(to) || to.startsWith("mailto:") || to.startsWith("tel:")) {
+    window.open(to, "_blank", "noopener,noreferrer");
+    return;
+  }
+
+  const hashIndex = to.indexOf("#");
+  if (hashIndex !== -1) {
+    const rawPath = to.slice(0, hashIndex) || "/";
+    const targetPath = normalizePathname(rawPath);
+    const hashId = to.slice(hashIndex + 1);
+    const currentPath = normalizePathname(window.location.pathname);
+
+    if (currentPath !== targetPath) {
+      const nextUrl = targetPath === "/" ? `/#${hashId}` : `${targetPath}#${hashId}`;
+      window.history.pushState({}, "", nextUrl);
+      window.dispatchEvent(new CustomEvent("app:navigate", { detail: { path: targetPath } }));
+      requestAnimationFrame(() => {
+        setTimeout(() => {
+          const el = document.getElementById(hashId);
+          if (el) el.scrollIntoView({ behavior: "smooth" });
+        }, 80);
+      });
+    } else {
+      window.history.pushState({}, "", `#${hashId}`);
+      const el = document.getElementById(hashId);
+      if (el) {
+        el.scrollIntoView({ behavior: "smooth" });
+      } else {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+    }
+    return;
+  }
+
+  const nextPath = normalizePathname(to);
+  if (nextPath !== normalizePathname(window.location.pathname)) {
+    window.history.pushState({}, "", nextPath);
+    window.dispatchEvent(new CustomEvent("app:navigate", { detail: { path: nextPath } }));
+  }
+  window.scrollTo({ top: 0, behavior: "instant" as ScrollBehavior });
 };

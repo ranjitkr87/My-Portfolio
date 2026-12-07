@@ -7,27 +7,28 @@ export interface ProcessStepProps {
 
 export const ProcessStep: React.FC<ProcessStepProps> = ({ step }) => {
   return (
-    <div className="border-l border-[#26262E] pl-6 flex flex-col justify-between h-full">
+    <div className="bg-[#FFFFFF] border border-[#E2DACD] rounded-[14px] p-6 sm:p-7 flex flex-col justify-between h-full shadow-sm">
       <div>
-        <span
-          className="text-5xl sm:text-6xl font-extrabold text-stroke-hairline block leading-none mb-6 select-none"
-          style={{ fontFamily: 'var(--font-display)' }}
-          aria-hidden="true"
-        >
-          {step.number}
-        </span>
+        <div className="flex items-center justify-between mb-6">
+          <span
+            className="w-9 h-9 rounded-full bg-[#2447E5] text-[#FAF8F4] text-xs font-bold flex items-center justify-center"
+            style={{ fontFamily: 'var(--font-display)' }}
+          >
+            {step.number}
+          </span>
+          <span className="text-xs text-[#575B66] font-semibold uppercase tracking-[0.08em]">
+            {step.phase}
+          </span>
+        </div>
         <h3
-          className="text-2xl font-bold uppercase text-[#F4EFE6] mb-3 tracking-tight"
+          className="text-xl font-bold text-[#16181D] mb-2.5 tracking-tight"
           style={{ fontFamily: 'var(--font-display)' }}
         >
           {step.title}
         </h3>
-        <p className="text-sm sm:text-base text-[#A7A29A] leading-relaxed">
+        <p className="text-sm text-[#575B66] leading-relaxed">
           {step.description}
         </p>
-      </div>
-      <div className="mt-8 pt-4 border-t border-[#26262E] font-mono text-xs uppercase text-[#C6FF3D] tracking-[0.08em]">
-        {step.phase}
       </div>
     </div>
   );

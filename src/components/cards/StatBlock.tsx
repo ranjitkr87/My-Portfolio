@@ -14,16 +14,16 @@ export const StatBlock: React.FC<StatBlockProps> = ({
   return (
     <div
       className={`border-t-2 pt-4 ${
-        highlight ? 'border-[#C6FF3D]' : 'border-[#26262E]'
+        highlight ? 'border-[#2447E5]' : 'border-[#E2DACD]'
       }`}
     >
       <span
-        className="text-4xl sm:text-5xl font-extrabold text-[#F4EFE6] block leading-none mb-1 tracking-tight"
+        className="text-3xl sm:text-4xl font-bold text-[#16181D] block leading-none mb-2 tracking-tight"
         style={{ fontFamily: 'var(--font-display)' }}
       >
         {value}
       </span>
-      <span className="font-mono text-xs uppercase tracking-[0.08em] text-[#A7A29A]">
+      <span className="text-xs text-[#575B66] font-medium">
         {label}
       </span>
     </div>

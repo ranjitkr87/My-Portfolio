@@ -51,7 +51,7 @@ const svgOg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" wi
     </text>
 
     <text x="240" y="27" fill="#A7A29A" font-family="monospace" font-size="14" letter-spacing="1">
-      CO-FOUNDER AT WWW.COCAIMO.COM
+      WEBFLOW &amp; FRONTEND DEVELOPER · KOCHI
     </text>
   </g>
 

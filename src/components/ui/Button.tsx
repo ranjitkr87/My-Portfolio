@@ -20,25 +20,25 @@ export const Button: React.FC<ButtonProps> = ({
   external = false,
 }) => {
   const baseClasses =
-    'inline-flex items-center justify-center font-mono font-bold text-xs uppercase tracking-[0.08em] transition-colors duration-150 min-h-[48px] select-none';
+    'inline-flex items-center justify-center text-sm font-semibold tracking-tight transition-all duration-200 min-h-[46px] select-none cursor-pointer';
 
   let variantClasses = '';
   switch (variant) {
     case 'primary':
       variantClasses =
-        'rounded-full bg-[#C6FF3D] text-[#09090B] px-8 py-3.5 hover:bg-[#FF3D9A] hover:text-[#F4EFE6]';
+        'rounded-full bg-[#2447E5] text-[#FAF8F4] px-7 py-3 hover:bg-[#1B38BD] shadow-sm shadow-[#2447E5]/20';
       break;
     case 'outline':
       variantClasses =
-        'rounded-full bg-transparent border border-[#26262E] text-[#F4EFE6] px-8 py-3.5 hover:border-[#C6FF3D] hover:text-[#C6FF3D]';
+        'rounded-full bg-transparent border border-[#8C867C] text-[#16181D] px-7 py-3 hover:border-[#16181D] hover:bg-[#F2EDE4]';
       break;
     case 'paper-black':
       variantClasses =
-        'rounded-full bg-[#09090B] text-[#F4EFE6] px-8 py-3.5 hover:bg-[#FF3D9A] hover:text-[#F4EFE6]';
+        'rounded-full bg-[#121622] text-[#FAF8F4] px-7 py-3 hover:bg-[#2447E5]';
       break;
     case 'ghost':
       variantClasses =
-        'bg-transparent text-[#F4EFE6] p-0 hover:text-[#C6FF3D] border-0';
+        'bg-transparent text-[#16181D] p-0 hover:text-[#2447E5] border-0';
       break;
   }
 

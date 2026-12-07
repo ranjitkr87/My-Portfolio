@@ -6,6 +6,7 @@
 export interface Service {
   id: string;
   number: string;
+  capabilityLabel: string;
   title: string;
   description: string;
   tags?: string[];
@@ -14,10 +15,10 @@ export interface Service {
 }
 
 export const servicesSection = {
-  badge: "SERVICES",
-  heading: "Engineered for speed, built to convert.",
+  badge: "Services",
+  heading: "Built with care, structured to last.",
   subheading:
-    "Every build is treated as a commercial software product. Structured headings, semantic tags, zero bloated plugins, and instant load times.",
+    "Whether it's a marketing site in Webflow or a custom React frontend backed by Sanity, the focus stays on clarity, speed, and clean maintainability.",
   ctaText: "Book an intro call",
   ctaHref: "#cta",
 };
@@ -26,38 +27,42 @@ export const services: Service[] = [
   {
     id: "webflow-custom",
     number: "01",
-    title: "01 / Webflow & Custom Websites",
+    capabilityLabel: "Development",
+    title: "Webflow & Custom Websites",
     description:
-      "Bespoke digital architecture translated cleanly from Figma into semantic, responsive Webflow builds. Full client CMS handoff, zero maintenance headaches, and custom script integrations.",
-    tags: ["Figma-to-Webflow", "Client-First System", "Custom JS"],
+      "Translating Figma layouts into responsive, well-structured Webflow and React builds. Organized class naming, thoughtful motion, and custom JavaScript where native controls stop.",
+    tags: ["Figma to Webflow", "Client-First", "React & TypeScript"],
     spanTwoColumns: true,
   },
   {
     id: "speed-performance",
     number: "02",
-    title: "02 / Speed & Performance",
+    capabilityLabel: "Performance",
+    title: "Speed & Optimization",
     description:
-      "Sub-second load times engineered through asset budgeting, minimal scripts, and clean DOM trees. Guaranteed 95+ Core Web Vitals score.",
-    footerBadge: "100/100 LIGHTHOUSE TARGET",
+      "Lean asset delivery, clean DOM structure, and careful script budgeting so pages load quickly even on average mobile connections.",
+    footerBadge: "Core Web Vitals focused",
     spanTwoColumns: false,
   },
   {
     id: "seo-ready",
     number: "03",
-    title: "03 / SEO-Ready Builds",
+    capabilityLabel: "Search Readiness",
+    title: "SEO-Ready Foundation",
     description:
-      "Clean schema markup, open graph metadata, and structured headings built directly into the codebase. Ready for Google indexing on day one.",
-    footerBadge: "SCHEMA & JSON-LD NATIVE",
+      "Semantic heading hierarchy, clean URLs, Open Graph metadata, and structured JSON-LD schema baked directly into the build from day one.",
+    footerBadge: "Semantic HTML & Schema",
     spanTwoColumns: false,
   },
   {
     id: "cms-dynamic-content",
     number: "04",
-    title: "04 / Dynamic Content Population through CMS",
+    capabilityLabel: "Content Systems",
+    title: "Dynamic Content through CMS",
     description:
-      "Robust CMS schemas, automated content pipelines, and dynamic multi-reference collections powered by Sanity and Webflow CMS for frictionless client publishing.",
-    footerBadge: "CMS ARCHITECTURE",
-    tags: ["Sanity CMS", "Webflow Collections", "Automated Pipelines"],
+      "Flexible content models and multi-reference collections built with Sanity CMS and Webflow CMS, giving marketing and editorial teams full publishing control.",
+    footerBadge: "Editorial handoff",
+    tags: ["Sanity CMS", "Webflow Collections", "Content Modeling"],
     spanTwoColumns: true,
   },
 ];

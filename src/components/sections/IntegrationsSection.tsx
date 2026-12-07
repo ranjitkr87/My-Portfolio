@@ -49,53 +49,53 @@ export const IntegrationsSection: React.FC = () => {
   return (
     <section
       id="integrations"
-      aria-labelledby="process-heading"
-      className="w-full bg-[#131318] py-24 sm:py-32 border-y border-[#26262E] reveal-section"
+      aria-labelledby="integrations-heading"
+      className="w-full bg-[#121622] py-24 sm:py-28"
       data-mode="surface"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 md:px-12">
         {/* Section Header */}
-        <div className="border-b border-[#26262E] pb-6 mb-12 sm:mb-16 flex flex-col md:flex-row md:items-end justify-between gap-6">
+        <div className="border-b border-[#27304A] pb-6 mb-10 flex flex-col md:flex-row md:items-end justify-between gap-6">
           <div>
-            <span className="font-mono text-xs text-[#C6FF3D] uppercase tracking-[0.08em] block mb-3">
-              ECOSYSTEM &amp; AUTOMATION PIPELINES
+            <span className="text-xs text-[#8CA5FF] uppercase tracking-[0.12em] font-bold block mb-3">
+              Stack &amp; Integrations
             </span>
             <h2
               id="integrations-heading"
-              className="text-4xl sm:text-5xl lg:text-6xl text-[#F4EFE6] uppercase font-bold tracking-tight max-w-2xl leading-[1.02]"
+              className="text-3xl sm:text-4xl lg:text-5xl text-[#FAF8F4] font-bold tracking-tight max-w-2xl leading-[1.08]"
               style={{ fontFamily: "var(--font-display)" }}
             >
-              Connecting Webflow to your entire stack.
+              Connecting your website to the tools you run on.
             </h2>
           </div>
-          <p className="text-xs sm:text-sm text-[#A7A29A] max-w-md leading-relaxed uppercase tracking-[0.04em]">
-            Websites shouldn't live in isolation. I engineer production grade
-            webhooks, relational CMS syncs, gated client authentication, and
-            payment workflows.
+          <p className="text-sm sm:text-base text-[#A8B2C8] max-w-md leading-relaxed">
+            From headless content in Sanity to CRM syncing, gated member
+            areas, and Stripe billing, everything works together cleanly.
           </p>
         </div>
 
         {/* Integration Category Filter Controls */}
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-6 mb-8 border-b border-[#26262E] gap-4">
-          <span className="font-mono text-xs text-[#A7A29A] uppercase tracking-[0.08em]">
-            SUPPORTED PLATFORMS &amp; STACK MODULES
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-6 mb-8 gap-4">
+          <span className="text-xs text-[#A8B2C8] uppercase tracking-[0.08em]">
+            Tools &amp; Platforms
           </span>
 
           <div className="flex flex-wrap gap-2">
             {[
-              { id: "all", label: "All Modules (8)" },
-              { id: "automation", label: "Automation & Zaps" },
-              { id: "data", label: "Databases & CRM" },
+              { id: "all", label: `All (${integrationsData.length})` },
+              { id: "data", label: "CMS & Databases" },
+              { id: "automation", label: "Automation" },
               { id: "auth_payments", label: "Auth & Payments" },
             ].map((cat) => (
               <button
                 key={cat.id}
                 type="button"
+                aria-pressed={activeCategory === cat.id}
                 onClick={() => setActiveCategory(cat.id)}
-                className={`font-mono text-xs uppercase tracking-[0.08em] px-3.5 py-1.5 rounded-full border transition-colors ${
+                className={`text-xs px-4 py-2.5 rounded-full border transition-colors min-h-[44px] cursor-pointer ${
                   activeCategory === cat.id
-                    ? "bg-[#F4EFE6] text-[#09090B] border-[#F4EFE6] font-bold"
-                    : "bg-[#131318] text-[#A7A29A] border-[#26262E] hover:text-[#F4EFE6]"
+                    ? "bg-[#FAF8F4] text-[#121622] border-[#FAF8F4] font-bold"
+                    : "bg-[#1A2033] text-[#A8B2C8] border-[#27304A] hover:text-[#FAF8F4] hover:border-[#3D4B73]"
                 }`}
               >
                 {cat.label}
@@ -105,37 +105,18 @@ export const IntegrationsSection: React.FC = () => {
         </div>
 
         {/* Integrations Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 mb-16">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-12">
           {filteredIntegrations.map((item) => (
             <IntegrationCard key={item.id} integration={item} />
           ))}
         </div>
 
-        {/* Custom API & Micro-services Banner */}
-        <div className="bg-[#131318] flex justify-self-center">
-          {/* <div>
-            <span className="font-mono text-xs text-[#C6FF3D] uppercase tracking-[0.08em] block mb-1">
-              CUSTOM PROPRIETARY APIS &amp; SERVERLESS ENDPOINTS
-            </span>
-            <h4
-              className="text-2xl font-bold uppercase tracking-tight text-[#F4EFE6] mb-2"
-              style={{ fontFamily: "var(--font-display)" }}
-            >
-              Need a bespoke integration or private webhook handler?
-            </h4>
-            <p className="text-sm text-[#A7A29A] max-w-2xl leading-relaxed">
-              When no-code tools hit their limit, I build lightweight
-              Node.js/TypeScript serverless endpoints on Cloudflare Workers or
-              AWS Lambda to handle cryptographic signatures, rate limiting, and
-              complex SQL/PostgreSQL syncs.
-            </p>
-          </div> */}
-
+        <div className="pt-4 flex justify-start sm:justify-center">
           <a
             href="#cta"
-            className="shrink-0 rounded-full bg-[#09090B] border border-[#26262E] hover:border-[#C6FF3D] px-6 py-3 font-mono text-xs uppercase tracking-[0.08em] text-[#F4EFE6] hover:bg-[#C6FF3D] hover:text-[#09090B] transition-colors"
+            className="rounded-full bg-[#1A2033] border border-[#27304A] hover:border-[#8CA5FF] hover:text-[#8CA5FF] px-6 py-3 text-xs font-bold uppercase tracking-[0.08em] text-[#FAF8F4] transition-colors"
           >
-            DISCUSS INTEGRATION
+            Need a custom integration? Let&apos;s talk →
           </a>
         </div>
       </div>

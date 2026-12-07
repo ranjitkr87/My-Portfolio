@@ -7,63 +7,56 @@ export const AboutSection: React.FC = () => {
     <section
       id="about"
       aria-labelledby="about-heading"
-      className="w-full max-w-7xl mx-auto px-4 sm:px-6 md:px-12 py-24 sm:py-32 reveal-section"
-      data-mode="paper"
+      className="w-full max-w-7xl mx-auto px-4 sm:px-6 md:px-12 py-24 sm:py-28"
+      data-mode="void"
     >
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
-        {/* Left: Photo (4:5 ratio, 16px radius) */}
+        {/* Left: Photo */}
         <div className="lg:col-span-5">
-          <div className="relative bg-[#131318] border border-[#26262E] rounded-[16px] overflow-hidden aspect-[4/5]">
-            <img
-              src="/images/ranjit-about.avif"
-              alt="Ranjit Rajan working inside his minimalist engineering studio in Kochi, Kerala"
-              width={960}
-              height={1200}
-              loading="lazy"
-              className="w-full h-full object-cover grayscale"
-              style={{ aspectRatio: "4/5" }}
-            />
-            {/* <div className="absolute bottom-4 left-4 right-4 bg-[#09090B]/90 border border-[#26262E] p-3 rounded-[8px] flex justify-between items-center">
-              <span className="font-mono text-xs uppercase text-[#A7A29A]">
-                BASE: KOCHI, KERALA
-              </span>
-            </div> */}
+          <div className="bg-[#F2EDE4] border border-[#E2DACD] p-3 sm:p-4 rounded-[18px] shadow-lg shadow-[#121622]/6">
+            <div className="bg-[#FAF8F4] rounded-[12px] overflow-hidden aspect-[4/5]">
+              <img
+                src="/images/ranjit-about.avif"
+                alt="Ranjit Rajan — Webflow, React, and Sanity CMS Developer based in Kochi, Kerala"
+                width={960}
+                height={1200}
+                loading="lazy"
+                className="w-full h-full object-cover"
+                style={{ aspectRatio: "4/5" }}
+              />
+            </div>
           </div>
         </div>
 
         {/* Right: Text Content */}
         <div className="lg:col-span-7">
-          <span className="font-mono text-xs text-[#C6FF3D] uppercase tracking-[0.08em] block mb-4">
+          <span className="text-xs text-[#2447E5] uppercase tracking-[0.12em] font-bold block mb-3">
             {siteConfig.about.badge}
           </span>
           <h2
             id="about-heading"
-            className="text-4xl sm:text-5xl lg:text-6xl font-extrabold uppercase tracking-tight text-[#F4EFE6] mb-8 leading-[1.02]"
+            className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-[#16181D] mb-6 leading-[1.08]"
             style={{ fontFamily: "var(--font-display)" }}
           >
             {siteConfig.about.heading}
           </h2>
-          <p className="text-base sm:text-lg text-[#F4EFE6] mb-6 leading-relaxed">
-            I'm Ranjit Rajan, a Webflow and Frontend Developer specializing in
-            building high-performing, scalable, and user-focused websites. I
-            work directly with clients to transform ideas and designs into
-            seamless digital experiences, combining thoughtful development,
-            responsive design, and SEO best practices.
+          <p className="text-base sm:text-lg text-[#16181D] mb-4 leading-relaxed max-w-2xl">
+            {siteConfig.about.paragraph1}
           </p>
-          <p className="text-sm sm:text-base text-[#A7A29A] mb-10 leading-relaxed max-w-xl">
+          <p className="text-sm sm:text-base text-[#575B66] mb-8 leading-relaxed max-w-2xl">
             {siteConfig.about.paragraph2}
           </p>
 
-          {/* Tool Pills */}
-          <div className="mb-12">
-            <span className="font-mono text-xs uppercase tracking-[0.08em] text-[#A7A29A] block mb-3">
-              PRIMARY TOOLKIT:
+          {/* Core Toolkit */}
+          <div className="mb-10">
+            <span className="text-xs uppercase tracking-[0.08em] text-[#575B66] font-semibold block mb-3">
+              Core toolkit
             </span>
             <div className="flex flex-wrap gap-2">
               {siteConfig.about.tools.map((tool) => (
                 <span
                   key={tool}
-                  className="rounded-full bg-[#131318] border border-[#26262E] px-4 py-2 font-mono text-xs text-[#F4EFE6] uppercase tracking-[0.08em]"
+                  className="rounded-full bg-[#FFFFFF] border border-[#E2DACD] px-4 py-1.5 text-xs text-[#16181D] font-semibold"
                 >
                   {tool}
                 </span>
@@ -71,8 +64,8 @@ export const AboutSection: React.FC = () => {
             </div>
           </div>
 
-          {/* Three Mono Stat Blocks */}
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 pt-6 border-t border-[#26262E]">
+          {/* Three Clean Stat Blocks */}
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 pt-6 border-t border-[#E2DACD]">
             {siteConfig.about.stats.map((stat) => (
               <StatBlock
                 key={stat.label}

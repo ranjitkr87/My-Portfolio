@@ -1,9 +1,66 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset
+  xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+  xmlns:image="http://www.google.com/schemas/sitemap-image/1.1"
+>
   <url>
     <loc>https://www.ranjitkrajan.com/</loc>
-    <lastmod>2026-10-16</lastmod>
-    <changefreq>monthly</changefreq>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>weekly</changefreq>
     <priority>1.0</priority>
+    <image:image>
+      <image:loc>https://www.ranjitkrajan.com/images/ranjit-hero.jpg</image:loc>
+      <image:title>Ranjit Rajan — Webflow and Frontend Developer in Kochi, Kerala</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.ranjitkrajan.com/projects/whispering-greens</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://www.ranjitkrajan.com/images/whispering-greens.avif</image:loc>
+      <image:title>Whispering Greens — Webflow Hospitality Website Case Study</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.ranjitkrajan.com/projects/iomovo</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://www.ranjitkrajan.com/images/iomovo.avif</image:loc>
+      <image:title>ioMoVo — Multilingual Webflow SaaS Platform Case Study</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.ranjitkrajan.com/projects/jiitak</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://www.ranjitkrajan.com/images/jiitak.avif</image:loc>
+      <image:title>JIITAK — Bilingual Japan DX Company Website Case Study</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.ranjitkrajan.com/projects/cocaimo</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://www.ranjitkrajan.com/images/cocaimo.avif</image:loc>
+      <image:title>Cocaimo — React and TypeScript Agency Website Case Study</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.ranjitkrajan.com/projects/arbuza</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://www.ranjitkrajan.com/images/arbuza.avif</image:loc>
+      <image:title>ARBUZA — Precision Nutrition Webflow Platform Case Study</image:title>
+    </image:image>
   </url>
 </urlset>

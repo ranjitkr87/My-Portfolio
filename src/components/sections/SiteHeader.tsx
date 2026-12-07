@@ -1,26 +1,36 @@
 import React, { useState } from "react";
-import { siteConfig } from "../../content/site.ts";
+import { siteConfig, navigateTo } from "../../content/site.ts";
 import { Icon } from "../ui/Icon.tsx";
 
 const BOOKING_URL = "https://calendly.com/ranjitkr87/30min";
 
-// Edit 1: "inline-flex" removed from this shared string
 const bookButtonClasses =
-  "items-center justify-center rounded-full bg-[#C6FF3D] px-5 sm:px-6 py-2.5 font-mono text-xs font-bold uppercase tracking-[0.08em] text-[#09090B] transition-colors duration-150 hover:bg-[#FF3D9A] hover:text-[#F4EFE6] min-h-[48px]";
+  "items-center justify-center rounded-full bg-[#121622] px-5 py-2.5 text-xs font-bold tracking-wide text-[#FAF8F4] transition-colors duration-200 hover:bg-[#2447E5] min-h-[42px]";
 
 export const SiteHeader: React.FC = () => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
+  const handleNavClick = (
+    e: React.MouseEvent<HTMLAnchorElement>,
+    href: string,
+  ) => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+    e.preventDefault();
+    setMobileMenuOpen(false);
+    navigateTo(href.startsWith("#") ? `/${href}` : href);
+  };
+
   return (
-    <header className="w-full bg-[#09090B] border-b border-[#26262E] sticky top-0 z-50">
+    <header className="w-full bg-[#FAF8F4]/90 backdrop-blur-md border-b border-[#E2DACD] sticky top-0 z-50">
       <div className="flex justify-between items-center w-full px-4 sm:px-6 md:px-12 max-w-7xl mx-auto h-20">
         <a
-          href="#hero"
-          className="text-xl sm:text-2xl font-bold uppercase tracking-tight text-[#F4EFE6] hover:text-[#C6FF3D] transition-colors duration-150"
+          href="/"
+          onClick={(e) => handleNavClick(e, "/")}
+          className="text-lg sm:text-xl font-bold tracking-tight text-[#16181D] hover:text-[#2447E5] transition-colors duration-200"
           style={{ fontFamily: "var(--font-display)" }}
           aria-label="Ranjit Rajan home"
         >
-          RANJIT RAJAN
+          Ranjit Rajan
         </a>
 
         <nav
@@ -30,8 +40,9 @@ export const SiteHeader: React.FC = () => {
           {siteConfig.navLinks.map((link) => (
             <a
               key={link.label}
-              href={link.href}
-              className="text-[#A7A29A] font-mono text-xs uppercase tracking-[0.08em] transition-colors duration-150 hover:text-[#C6FF3D] py-2"
+              href={`/${link.href}`}
+              onClick={(e) => handleNavClick(e, link.href)}
+              className="text-[#575B66] text-sm font-semibold transition-colors duration-200 hover:text-[#2447E5] py-2"
             >
               {link.label}
             </a>
@@ -39,19 +50,18 @@ export const SiteHeader: React.FC = () => {
         </nav>
 
         <div className="flex items-center space-x-4">
-          {/* Edit 2: this is your existing header button, with the new classes */}
           <a
             href={BOOKING_URL}
             target="_blank"
             rel="noopener noreferrer"
             className={`hidden lg:inline-flex ${bookButtonClasses}`}
           >
-            Book an Appointment
+            Book a call
           </a>
 
           <button
             type="button"
-            className="lg:hidden text-[#F4EFE6] hover:text-[#C6FF3D] p-3 border border-[#26262E] rounded-full min-w-[48px] min-h-[48px] inline-flex items-center justify-center"
+            className="lg:hidden text-[#16181D] hover:text-[#2447E5] p-3 border border-[#9B958B] rounded-full min-w-[44px] min-h-[44px] inline-flex items-center justify-center"
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
             aria-expanded={mobileMenuOpen}
             aria-controls="mobile-menu"
@@ -65,21 +75,20 @@ export const SiteHeader: React.FC = () => {
       {mobileMenuOpen && (
         <nav
           id="mobile-menu"
-          className="lg:hidden bg-[#09090B] border-b border-[#26262E] px-6 py-6 flex flex-col space-y-4"
+          className="lg:hidden bg-[#FAF8F4] border-b border-[#E2DACD] px-6 py-6 flex flex-col space-y-4"
           aria-label="Mobile Navigation"
         >
           {siteConfig.navLinks.map((link) => (
             <a
               key={link.label}
-              href={link.href}
-              onClick={() => setMobileMenuOpen(false)}
-              className="text-[#F4EFE6] font-mono text-sm uppercase tracking-[0.08em] py-2 hover:text-[#C6FF3D] transition-colors duration-150 border-b border-[#131318]"
+              href={`/${link.href}`}
+              onClick={(e) => handleNavClick(e, link.href)}
+              className="text-[#16181D] text-base font-medium py-2 hover:text-[#2447E5] transition-colors duration-200 border-b border-[#E2DACD]"
             >
               {link.label}
             </a>
           ))}
 
-          {/* Edit 3: this is the button at the bottom of the drawer */}
           <a
             href={BOOKING_URL}
             target="_blank"
@@ -87,7 +96,7 @@ export const SiteHeader: React.FC = () => {
             onClick={() => setMobileMenuOpen(false)}
             className={`flex ${bookButtonClasses} w-full mt-2`}
           >
-            Book an Appointment
+            Book a call
           </a>
         </nav>
       )}

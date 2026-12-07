@@ -12,6 +12,25 @@ export const IntegrationLogo: React.FC<IntegrationLogoProps> = ({
   className = "",
 }) => {
   switch (id) {
+    case "sanity":
+      return (
+        <svg
+          width={size}
+          height={size}
+          viewBox="0 0 24 24"
+          fill="none"
+          xmlns="http://www.w3.org/2000/svg"
+          className={className}
+          aria-hidden="true"
+        >
+          <rect width="24" height="24" rx="6" fill="#F03E2F" />
+          <path
+            d="M15.4 8.2C14.7 7.4 13.5 7 12.1 7C9.8 7 8.4 8.2 8.4 9.9C8.4 11.7 9.9 12.4 12.3 12.9C14.3 13.3 15.1 13.8 15.1 14.8C15.1 15.9 14 16.7 12.2 16.7C10.6 16.7 9.4 16.1 8.5 15.1L7 16.7C8.2 18 10 18.8 12.1 18.8C15.2 18.8 17.3 17.2 17.3 14.7C17.3 12.5 15.8 11.6 13.1 11C11.1 10.6 10.5 10.2 10.5 9.5C10.5 8.7 11.2 8.2 12.3 8.2C13.3 8.2 14.1 8.6 14.7 9.3L15.4 8.2Z"
+            fill="#FFFFFF"
+          />
+        </svg>
+      );
+
     case "zapier":
       return (
         <svg
@@ -21,7 +40,7 @@ export const IntegrationLogo: React.FC<IntegrationLogoProps> = ({
           fill="none"
           xmlns="http://www.w3.org/2000/svg"
           className={className}
-          aria-label="Zapier Logo"
+          aria-hidden="true"
         >
           {/* Authentic Zapier Asterisk */}
           <path
@@ -42,7 +61,7 @@ export const IntegrationLogo: React.FC<IntegrationLogoProps> = ({
           fill="none"
           xmlns="http://www.w3.org/2000/svg"
           className={className}
-          aria-label="Airtable Logo"
+          aria-hidden="true"
         >
           {/* Authentic Airtable Isometric Geometry */}
           <path
@@ -69,7 +88,7 @@ export const IntegrationLogo: React.FC<IntegrationLogoProps> = ({
           fill="none"
           xmlns="http://www.w3.org/2000/svg"
           className={className}
-          aria-label="Mailchimp Logo"
+          aria-hidden="true"
         >
           {/* Distinctive Mailchimp Silhouette Face */}
           <path
@@ -96,7 +115,7 @@ export const IntegrationLogo: React.FC<IntegrationLogoProps> = ({
           fill="none"
           xmlns="http://www.w3.org/2000/svg"
           className={className}
-          aria-label="Memberstack Logo"
+          aria-hidden="true"
         >
           {/* Memberstack Dual Interlocking Layer Mark */}
           <path d="M3 7.5L12 3L21 7.5L12 12L3 7.5Z" fill="#2563EB" />
@@ -126,7 +145,7 @@ export const IntegrationLogo: React.FC<IntegrationLogoProps> = ({
           fill="none"
           xmlns="http://www.w3.org/2000/svg"
           className={className}
-          aria-label="Make Logo"
+          aria-hidden="true"
         >
           {/* Make / Integromat Interlocking Circular Nodes */}
           <circle cx="7" cy="8" r="4.5" fill="#6D28D9" />
@@ -150,7 +169,7 @@ export const IntegrationLogo: React.FC<IntegrationLogoProps> = ({
           fill="none"
           xmlns="http://www.w3.org/2000/svg"
           className={className}
-          aria-label="HubSpot Logo"
+          aria-hidden="true"
         >
           {/* HubSpot Sprocket Glyphs and Orbital Nodes */}
           <path
@@ -181,7 +200,7 @@ export const IntegrationLogo: React.FC<IntegrationLogoProps> = ({
           fill="none"
           xmlns="http://www.w3.org/2000/svg"
           className={className}
-          aria-label="Stripe Logo"
+          aria-hidden="true"
         >
           {/* Authentic Stripe Italic "S" Geometry */}
           <rect width="24" height="24" rx="6" fill="#635BFF" />
@@ -201,7 +220,7 @@ export const IntegrationLogo: React.FC<IntegrationLogoProps> = ({
           fill="none"
           xmlns="http://www.w3.org/2000/svg"
           className={className}
-          aria-label="Finsweet Logo"
+          aria-hidden="true"
         >
           {/* Finsweet Geometric Bracket/FS Mark */}
           <rect
