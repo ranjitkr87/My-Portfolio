@@ -17,7 +17,7 @@ export const AboutSection: React.FC = () => {
             <div className="bg-[#FAF8F4] rounded-[12px] overflow-hidden aspect-[4/5]">
               <img
                 src="/images/ranjit-about.avif"
-                alt="Ranjit Rajan — Webflow, React, and Sanity CMS Developer based in Kochi, Kerala"
+                alt="Ranjit Rajan working on a laptop at his desk in Kochi"
                 width={960}
                 height={1200}
                 loading="lazy"

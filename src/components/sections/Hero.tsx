@@ -53,7 +53,7 @@ export const Hero: React.FC = () => {
             <div className="bg-[#FAF8F4] rounded-[12px] overflow-hidden aspect-[4/5]">
               <img
                 src="/images/ranjit-hero.avif"
-                alt="Ranjit Rajan, Webflow and Frontend Developer in Kochi, Kerala"
+                alt="Portrait of Ranjit Rajan, Webflow and frontend developer in Kochi, Kerala"
                 width={960}
                 height={1200}
                 loading="eager"

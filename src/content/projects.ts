@@ -80,7 +80,7 @@ export const projects: Project[] = [
     featuredMode: "standard-surface",
     image: {
       src: "/images/whispering-greens.avif",
-      alt: "Whispering Greens website architecture and digital experience for a luxury eco-resort in Bangalore, India",
+      alt: "Whispering Greens website homepage showcasing eco-resort photography, nature-inspired layout, and booking navigation",
       width: 1878,
       height: 866,
     },
@@ -169,7 +169,7 @@ export const projects: Project[] = [
     featuredMode: "standard-surface",
     image: {
       src: "/images/iomovo.avif",
-      alt: "ioMoVo website architecture and digital asset management platform",
+      alt: "ioMoVo SaaS website interface highlighting enterprise digital asset management workflows and product navigation",
       width: 1858,
       height: 868,
     },
@@ -259,7 +259,7 @@ export const projects: Project[] = [
     featuredMode: "standard-surface",
     image: {
       src: "/images/jiitak.avif",
-      alt: "JIITAK homepage hero with a large Japanese headline about turning today’s challenges into tomorrow’s value, and a consult button.",
+      alt: "JIITAK corporate website hero in Japanese featuring digital transformation messaging and consultation button",
       width: 1847,
       height: 865,
     },
@@ -341,7 +341,7 @@ export const projects: Project[] = [
     featuredMode: "standard-surface",
     image: {
       src: "/images/cocaimo.avif",
-      alt: "Cocaimo homepage hero with the headline",
+      alt: "Cocaimo digital agency homepage built in React and TypeScript showing web development services and primary call-to-action",
       width: 1643,
       height: 868,
     },
@@ -423,7 +423,7 @@ export const projects: Project[] = [
     featuredMode: "standard-surface",
     image: {
       src: "/images/arbuza.avif",
-      alt: "ARBUZA homepage hero with the headline “Systems Biology meets Precision Nutrition",
+      alt: "ARBUZA precision-nutrition homepage displaying its systems biology headline and discovery call booking button",
       width: 1882,
       height: 833,
     },
