@@ -61,7 +61,7 @@ export const Hero: React.FC = () => {
                 style={{ aspectRatio: "4/5" }}
               />
             </div>
-            <figcaption className="mt-3 px-1 flex items-center justify-between text-xs font-medium text-[#575B66]">
+            <figcaption className="hidden mt-3 px-1 flex items-center justify-between text-xs font-medium text-[#575B66]">
               <span>Ranjit Rajan</span>
               <span>Kochi, Kerala</span>
             </figcaption>
